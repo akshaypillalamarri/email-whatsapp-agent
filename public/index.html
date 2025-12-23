@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Email AI Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { margin-bottom: 10px; }
+    .email-card {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .time { font-size: 12px; color: #666; }
+    .subject { font-weight: bold; }
+    .summary { margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Email AI Dashboard</h1>
+  <p>Shows latest emails processed by the agent (after script start).</p>
+  <div id="list"></div>
+
+  <script>
+    async function fetchNotifications() {
+      try {
+        const res = await fetch('/recent-notifications');
+        const data = await res.json();
+
+        const container = document.getElementById('list');
+        container.innerHTML = '';
+
+        if (!data.length) {
+          container.innerHTML = '<p>No notifications yet.</p>';
+          return;
+        }
+
+        data.slice().reverse().forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'email-card';
+          div.innerHTML = `
+            <div class="time">${new Date(item.time).toLocaleString()}</div>
+            <div class="from">${item.from}</div>
+            <div class="subject">${item.subject}</div>
+            <div class="summary">${item.summary}</div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    fetchNotifications();
+    setInterval(fetchNotifications, 5000);
+  </script>
+</body>
+</html>

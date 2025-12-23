@@ -1,0 +1,14 @@
+# Secrets (NEVER UPLOAD THESE)
+.env
+credentials.json
+token.json
+
+# Dependencies (Too heavy to upload)
+node_modules/
+
+# System/Editor files (Junk)
+.DS_Store
+.vs/
+*.sqlite
+*.wsuo
+VSWorkspaceState.json
